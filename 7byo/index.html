@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>7秒で七草粥</title>
-<meta name="claude:search" content="七草粥のミニゲーム。7秒以内に畑から春の七草だけをタップして摘み、お椀のお粥を完成させる。雑草やエビを摘むとお粥に入ってしまう。朱色の漆と黒いお椀、土の畑の絵柄。絵探し・反射神経のブラウザゲーム。">
+<meta name="claude:search" content="七草粥のミニゲーム。7秒以内に畑から春の七草だけをタップして摘み、お椀のお粥を完成させる。雑草やエビを摘むとお粥に入り、トリカブトなどの毒草を摘むと「死の七草粥」で即終了。朱色の漆と黒いお椀、土の畑の絵柄。絵探し・反射神経のブラウザゲーム。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#b8231d;--deep:#8d1512;--soil:#442c20;--rice:#fffaf0;--ink:#2a1510;--gold:#ffd35c}
@@ -27,6 +27,11 @@ header{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12
 #field .bad{animation:shake .25s}
 #field .missed{background:#7a5130;outline:3px solid var(--gold);outline-offset:-3px}
 #field .dim{opacity:.35}
+#field .poison{background:#6b3f86;outline:3px solid #d9a6f2;outline-offset:-3px}
+#field .tight span{font-size:13px;letter-spacing:-.06em}
+.dead #field .dim{opacity:.18}
+.dead #bowl .top{fill:#8d5bab}.dead #bowl .low{fill:#5f3579}.dead #bowl .gr{fill:#b98ad0}
+#bowl ellipse{transition:fill .3s}
 #field p{grid-column:1/-1;margin:auto;font:400 52px "Dela Gothic One",sans-serif}
 @keyframes shake{30%{transform:translateX(-7px)}70%{transform:translateX(7px)}}
 #pan{display:grid;justify-items:center;align-content:center;gap:8px}
@@ -62,16 +67,16 @@ footer p{max-width:60em;margin:0 auto 4px}
 <path d="M22 86q138 56 276 0" fill="none" stroke="#d9a93a" stroke-width="4"/>
 <ellipse cx="160" cy="56" rx="148" ry="42" fill="#241615"/>
 <ellipse cx="160" cy="56" rx="141" ry="37" fill="#d8382c"/>
-<ellipse cx="160" cy="61" rx="130" ry="31" fill="#e8dcc3"/>
-<ellipse cx="160" cy="58" rx="130" ry="31" fill="#fffaf0"/>
-<g fill="#eadfc8"><ellipse cx="80" cy="52" rx="6" ry="2"/><ellipse cx="120" cy="74" rx="6" ry="2"/><ellipse cx="210" cy="42" rx="6" ry="2"/><ellipse cx="236" cy="66" rx="6" ry="2"/><ellipse cx="150" cy="38" rx="6" ry="2"/></g>
+<ellipse cx="160" cy="61" rx="130" ry="31" fill="#e8dcc3" class="low"/>
+<ellipse cx="160" cy="58" rx="130" ry="31" fill="#fffaf0" class="top"/>
+<g fill="#eadfc8" class="gr"><ellipse cx="80" cy="52" rx="6" ry="2"/><ellipse cx="120" cy="74" rx="6" ry="2"/><ellipse cx="210" cy="42" rx="6" ry="2"/><ellipse cx="236" cy="66" rx="6" ry="2"/><ellipse cx="150" cy="38" rx="6" ry="2"/></g>
 <g id="soup"></g></svg>
 <ul id="list"></ul>
 <div id="say" aria-live="polite"></div>
 <div id="act"></div>
 </section>
 </main>
-<footer><p>このゲームの「7」：7秒、七草、7杯で満腹、まちがえると−0.7秒、摘む音はドからシまでの7音。</p><p>絵はゲーム用のデフォルメです。本物の野草摘みの見分けには使えません（セリは猛毒のドクゼリと似ています）。</p><p><a href="../" style="color:inherit;display:inline-block;padding:10px">七草粥ゲームジャムの会場へ</a></p><button id="snd" aria-pressed="true">音：あり</button></footer>
+<footer><p>このゲームの「7」：7秒、七草、7杯で満腹、まちがえると−0.7秒、摘む音はドからシまでの7音。毒草は、摘んだ時点で終わりです。</p><p>絵はゲーム用のデフォルメです。本物の野草摘みの見分けには使えません（セリは猛毒のドクゼリと似ています。トリカブトやスイセンも、食べると命に関わります）。</p><p><a href="../" style="color:inherit;display:inline-block;padding:10px">七草粥ゲームジャムの会場へ</a></p><button id="snd" aria-pressed="true">音：あり</button></footer>
 <script>{
 const $=i=>document.getElementById(i),G='#93d35c',D='#5fb04a',P='#c3d3a8',W='#fffdf5',Y='#ffd23e';
 const leaf=(x,y,r,l,w,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C${w} ${-l*.3} ${w} ${-l*.8} 0 ${-l}C${-w} ${-l*.8} ${-w} ${-l*.3} 0 0Z" fill="${c}"/><path d="M0 0C${w} ${-l*.3} ${w} ${-l*.8} 0 ${-l}Z" fill="#123" opacity=".17"/></g>`;
@@ -102,8 +107,13 @@ const X={
 ラディッシュ:tops(D)+`<path d="M50 44C84 42 86 76 56 84L50 97L44 84C14 76 16 42 50 44Z" fill="#e63462"/><path d="M62 45C84 48 82 76 56 84L50 97Q74 70 62 45Z" fill="#b91d47"/>`+stem('M30 56Q28 64 32 70','#ff9db6',4),
 紫のホトケノザ:stem('M50 92V24')+[72,46].map(y=>leaf(50,y,-82,28,15,D)+leaf(50,y,82,28,15,D)).join('')+[[38,40],[50,34],[62,40],[40,24],[60,24],[50,16]].map(([x,y])=>leaf(x,y+6,(x-50)*2,18,6,'#d774e0')).join(''),
 おもち:`<path d="M14 68Q14 36 50 36T86 68Q86 82 50 82T14 68Z" fill="${W}"/><path d="M62 37Q86 42 86 68Q86 82 50 82Q80 74 62 37Z" fill="#dcd6c4"/><path d="M36 48Q44 34 52 46T66 50" fill="none" stroke="#d9a15a" stroke-width="5" stroke-linecap="round"/>`};
-const names=Object.keys(H),bads=Object.keys(X),num='〇一二三四五六七',N=7;
-const pic=(n,t='')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="${t}">${H[n]||X[n]}</g></svg>`;
+// 毒草（摘むとその場で終わり）
+const V={
+トリカブト:stem('M50 94V26')+[[-62,84],[62,84],[-58,66],[58,66]].map(([r,y])=>leaf(50,y,r,30,8,D)+leaf(50,y,r*1.45,22,6,D)+leaf(50,y,r*.6,24,6,G)).join('')+[[37,46],[63,44],[42,28],[60,26],[50,12]].map(([x,y])=>`<path d="M${x-9} ${y+8}Q${x-11} ${y-11} ${x+2} ${y-10}Q${x+11} ${y-7} ${x+8} ${y+8}Q${x} ${y+13} ${x-9} ${y+8}Z" fill="#7d6bea"/><path d="M${x+2} ${y-10}Q${x+11} ${y-7} ${x+8} ${y+8}L${x+2} ${y+10}Z" fill="#5443b8"/>`).join(''),
+ドクゼリ:stem('M50 84V36M50 70Q34 64 26 50M50 64Q66 58 75 46')+[[50,38,26],[26,52,20],[75,47,20]].map(([x,y,s])=>leaf(x,y,-70,s,s*.24,G)+leaf(x,y,70,s,s*.24,G)+leaf(x,y,-32,s,s*.24,G)+leaf(x,y,32,s,s*.24,G)+leaf(x,y,0,s*1.15,s*.24,G)).join('')+`<path d="M41 78h18q6 9 0 18h-18q-6-9 0-18z" fill="#d6dc9a"/>`+stem('M39 84h22M39 90h22','#8f9a4e',2.5),
+スイセン:stem('M50 94V40')+leaf(50,94,-20,58,6,D)+leaf(50,94,22,60,6,D)+leaf(50,94,-36,42,5,G)+ring(6,a=>leaf(50,32,a,25,10,W))+dot(50,32,9.5,'#ffb020')+dot(50,32,5,'#d97a0c')};
+const poisons=Object.keys(V),names=Object.keys(H),bads=Object.keys(X),num='〇一二三四五六七',N=7;
+const pic=(n,t='')=>`<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="${t}">${H[n]||X[n]||V[n]}</g></svg>`;
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let best=0,sound=true,ac,cup=1,end=0,got=[],junk=[],on=false,raf=0,share='';
 try{best=+localStorage.nanakusaBest||0}catch{}
@@ -113,21 +123,24 @@ const scale=[523,587,659,698,784,880,988,1047];
 const say=(a,b)=>{$('say').innerHTML=`<b>${a}</b>${b}`};
 const list=()=>{$('list').innerHTML=names.map(n=>`<li class="${got.includes(n)?'on':''}">${n}</li>`).join('')};
 const clock=ms=>{const s=Math.max(0,ms/1000);$('time').textContent=s.toFixed(2);bar.style.transform=`scaleX(${Math.min(1,s/N)})`;document.body.classList.toggle('hurry',on&&s<2)};
-const soup=n=>{const i=got.length+junk.length-1,a=i*2.4,r=Math.min(1,Math.sqrt((i+.4)/9));$('soup').insertAdjacentHTML('beforeend',`<g transform="translate(${160+Math.cos(a)*100*r-23} ${52+Math.sin(a)*19*r-25})"><g class="in"><g transform="scale(.46) rotate(${i*47%70-35} 50 50)">${H[n]||X[n]}</g></g></g>`)};
+const soup=n=>{const i=got.length+junk.length-1,a=i*2.4,r=Math.min(1,Math.sqrt((i+.4)/9));$('soup').insertAdjacentHTML('beforeend',`<g transform="translate(${160+Math.cos(a)*100*r-23} ${52+Math.sin(a)*19*r-25})"><g class="in"><g transform="scale(.46) rotate(${i*47%70-35} 50 50)">${H[n]||X[n]||V[n]}</g></g></g>`)};
 const acts=a=>{$('act').replaceChildren(...a.map(([t,f,c])=>{const b=document.createElement('button');b.textContent=t;b.className=c||'';b.onclick=f;return b}))};
 const grid=(c,r)=>{F.style.gridTemplate=`repeat(${r},minmax(0,1fr))/repeat(${c},minmax(0,1fr))`};
-function title(){got=[];junk=[];$('soup').innerHTML='';grid(4,2);F.innerHTML=names.map(n=>`<div class="named">${pic(n)}<span>${n}</span></div>`).join('');list();clock(7000);
-say('この7つだけを摘もう',best?`自己ベスト ${best}杯。7杯で満腹です`:'7秒で全部摘めたら、おかわりへ');acts([['摘みはじめる',begin]])}
+const undead=()=>document.body.classList.remove('dead');
+function title(){undead();got=[];junk=[];$('soup').innerHTML='';grid(5,2);F.innerHTML=[...names,...poisons].map(n=>`<div class="named tight${V[n]?' poison':''}">${pic(n)}<span>${n}</span></div>`).join('');list();clock(7000);
+say('七草だけを摘もう',`紫の枠は毒草。1本でも摘むと終わり${best?`（自己ベスト ${best}杯）`:''}`);acts([['摘みはじめる',begin]])}
 function begin(){try{ac??=new(self.AudioContext||self.webkitAudioContext)();ac.resume()}catch{}cup=1;ready()}
-function ready(){got=[];junk=[];$('soup').innerHTML='';list();clock(7000);grid(1,1);F.innerHTML=`<p>${cup}杯目</p>`;say('よーい…','七草だけを摘んでね');acts([]);setTimeout(play,900)}
-function play(){const n=10+cup*2,c=n>16?5:4,r=Math.ceil(n/c),pool=[...shuf([...bads]),...shuf([...bads])].slice(0,n-7);
+function ready(){undead();got=[];junk=[];$('soup').innerHTML='';list();clock(7000);grid(1,1);F.innerHTML=`<p>${cup}杯目</p>`;say('よーい…',`毒草が${poisonN()}本まざっています`);acts([]);setTimeout(play,900)}
+// 毒草の数：1,1,2,2,3,3,4本
+function poisonN(){return Math.ceil(cup/2)}
+function play(){const n=Math.min(25,12+cup*2),c=n>16?5:4,r=Math.ceil(n/c),pn=poisonN(),pool=[...[...shuf([...poisons]),...shuf([...poisons])].slice(0,pn),...[...shuf([...bads]),...shuf([...bads])].slice(0,n-7-pn)];
 const all=shuf([...names,...pool,...Array(c*r-n).fill('')]);grid(c,r);
 F.innerHTML=all.map((k,i)=>{if(!k)return'<div></div>';const tilt=cup>2?(Math.random()-.5)*cup*14:0,flip=cup>1&&Math.random()<.5;return`<button data-k="${k}" aria-label="${k}">${pic(k,`${flip?'translate(100 0) scale(-1 1) ':''}rotate(${tilt} 50 50)`)}</button>`}).join('');
 say('摘め！','');on=true;end=performance.now()+7000;raf=requestAnimationFrame(tick)}
 function tick(){if(!on)return;const l=end-performance.now();clock(l);l<=0?lose():raf=requestAnimationFrame(tick)}
 F.addEventListener('pointerdown',e=>pick(e.target.closest('button')));
 F.addEventListener('click',e=>{if(!e.detail)pick(e.target.closest('button'))});
-function pick(b){if(!on||!b||b.disabled)return;if(performance.now()>=end)return lose();const k=b.dataset.k;b.disabled=true;b.classList.add('got');
+function pick(b){if(!on||!b||b.disabled)return;if(performance.now()>=end)return lose();const k=b.dataset.k;b.disabled=true;if(V[k])return die(k,b);b.classList.add('got');
 if(H[k]){got.push(k);tone(scale[got.length-1]);say(k+'！','');list();soup(k);if(got.length===7)win()}
 else{junk.push(k);end-=700;b.classList.add('bad');tone(130,.25,'sawtooth');say(k+'が入った！','−0.7秒');soup(k)}}
 const gayu=()=>{const j=[...new Set(junk)];return(j.length>2?'闇鍋風':j.length?j.join('と')+'入り':'')+(got.length?num[got.length]+'草粥':j.length?'お粥':'ただの白粥')};
@@ -136,6 +149,12 @@ function win(){on=false;cancelAnimationFrame(raf);const left=Math.max(0,end-perf
 document.body.classList.remove('hurry');
 if(cup===7){share=`7杯たいらげて満腹！最後は残り${(left/1000).toFixed(2)}秒の「${gayu()}」`;say('7杯完食、満腹！','今年はもう、何があっても健康です');F.querySelectorAll('button').forEach(b=>b.disabled=true);return over()}
 say(gayu()+'、完成！',junk.length?'まあ、おいしければいいか':`残り${(left/1000).toFixed(2)}秒。見事な一杯`);acts([[`おかわり（${cup+1}杯目）`,()=>{cup++;ready()}]])}
+function die(k,b){on=false;cancelAnimationFrame(raf);const c=got.length+1,j=[...new Set(junk)],name=`死の${j.length>2?'闇鍋風':j.length?j.join('と')+'入り':''}${num[c]}草粥`;junk.push(k);soup(k);
+document.body.classList.remove('hurry');document.body.classList.add('dead');[311,294,277,262].forEach((f,i)=>tone(f,i>2?.9:.28,'sawtooth',i*.26));
+$('soup').insertAdjacentHTML('beforeend','<g transform="translate(160 44)"><g class="in"><path d="M-27-4C-27-44 27-44 27-4Q27 8 16 11V22H-16V11Q-27 8-27-4Z" fill="#fffaf0"/><path d="M8-33C22-28 27-18 27-4Q27 8 16 11V22H8Z" fill="#dcd0e6"/><circle cx="-11" cy="-5" r="7.5" fill="#3a1d4d"/><circle cx="11" cy="-5" r="7.5" fill="#3a1d4d"/><path d="M0 3l-4 8h8zM-6 15v7M1 15v7M8 15v7" fill="#3a1d4d" stroke="#3a1d4d" stroke-width="2"/></g></g>');
+F.querySelectorAll('button').forEach(x=>{const n=x.dataset.k;x.disabled=true;if(V[n]){x.classList.add('poison','named');x.insertAdjacentHTML('beforeend',`<span>${n}</span>`)}else x.classList.add('dim')});
+const n=cup-1;share=`${n?n+'杯食べて、':''}${k}を摘んで「${name}」になりました`;
+say(`${name}、完成`,c===7?`最後の1本が${k}でした。天国まで、あと0歩`:`${k}を摘みました。${n}杯完食（自己ベスト ${best}杯）`);over()}
 function lose(){on=false;cancelAnimationFrame(raf);clock(0);document.body.classList.remove('hurry');tone(196,.3);tone(147,.5,'triangle',.2);const n=cup-1,miss=7-got.length;
 F.querySelectorAll('button').forEach(b=>{const k=b.dataset.k;b.disabled=true;if(H[k]&&!got.includes(k)){b.classList.add('missed','named');b.insertAdjacentHTML('beforeend',`<span>${k}</span>`)}else b.classList.add('dim')});
 share=`${n?n+'杯食べて、':''}最後は「${gayu()}」になりました`;
