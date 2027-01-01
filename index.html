@@ -125,7 +125,7 @@ b.style.cssText=`left:${50+Math.cos(t)*r}%;top:${50+Math.sin(t)*r-(n<8?2:0)}%;wi
 b.innerHTML=pic(herb(i))+(n<8?`<span>${esc(w.title)}</span>`:'');b.firstChild.style.animationDelay=-i*1.3+'s';b.setAttribute('aria-label',w.title);b.title=w.title;b.onclick=()=>pick(i);$('wrap').append(b)});
 let cur=-1;
 function pick(i){cur=i;const w=W0[i];document.querySelectorAll('#wrap button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-$('card').innerHTML=`${names.includes(w.award)?`<span class="aw">${w.award}賞</span>`:''}<h3>${esc(w.title)}</h3><p class="by">${esc(w.by||'名無しの草')}</p>${w.say?`<p>${esc(w.say)}</p>`:''}${w.prompt?`<p class="pr"><b>AIに最初に送った一言</b>${esc(w.prompt)}</p>`:''}<div class="row"><a class="btn" href="${esc(w.url)}" ${open}>遊びに行く</a>${n>1?'<button class="btn sub" id="rnd">おまかせで選ぶ</button>':''}</div>`;
+$('card').innerHTML=`${names.includes(w.award)?`<span class="aw">${w.award}賞</span>`:''}<h3>${esc(w.title)}</h3><p class="by">${esc(w.by||'名無しの草')}</p>${w.say?`<p>${esc(w.say)}</p>`:''}${w.prompt?`<p class="pr"><b>AIに最初に送った一言</b>${esc(w.prompt)}</p>`:''}<div class="row"><a class="btn" href="${esc(w.url)}" ${open}>遊びに行く</a>${/^note1[a-z0-9]{58}$/.test(w.note||'')?`<a class="btn sub" href="https://njump.me/${w.note}" ${open}>投稿を見る</a>`:''}${n>1?'<button class="btn sub" id="rnd">おまかせで選ぶ</button>':''}</div>`;
 if(n>1)$('rnd').onclick=()=>{let j;do j=Math.random()*n|0;while(j===cur);pick(j);$('rnd').focus()}}
 $('count').textContent=n?`ただいま${kan(n)}草粥`:'まだ白粥です';
 $('more').textContent=n<7?`あと${7-n}作品で七草粥が完成します。ふちの金の花も、作品の数だけ咲きます。`:`${n}作品が集まりました。ふちの金の花も、作品の数だけ咲いています。`;
