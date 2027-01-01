@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七草粥ゲームジャム会場</title>
+<meta name="claude:search" content="七草粥ゲームジャム2027の会場ページ。真上から見た大きなお椀に、参加作品が草として浮かび、選ぶと紹介が出て遊びに行ける。作品一覧、日程、参加方法、7つの賞も載っている。朱色の漆と黒いお椀の絵柄。ゲームジャムの作品展示ページ、ギャラリー。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--red:#b8231d;--deep:#8d1512;--soil:#442c20;--rice:#fffaf0;--ink:#2a1510;--gold:#ffd35c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--rice);font:500 16px/1.65 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+h1,h2,h3,#count{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(34px,7vw,52px)}h1 span{display:inline-block}h2{font-size:clamp(25px,4vw,34px);margin-bottom:20px}h3{font-size:20px}
+p{margin:0}
+.band{padding:clamp(28px,5vw,60px) max(16px,calc(50vw - 560px))}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:var(--rice);color:var(--ink);font:700 17px "Zen Maru Gothic",sans-serif;text-decoration:none;cursor:pointer}
+.btn.sub{background:var(--deep);color:var(--rice)}
+#hero{display:grid;gap:18px;padding-block:24px 36px}
+#hero header p{margin-top:8px}
+#wrap{position:relative;width:min(100%,600px);aspect-ratio:1;margin:auto;container-type:inline-size}
+#wrap>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#wrap button{position:absolute;transform:translate(-50%,-50%);border:0;background:none;padding:0;border-radius:50%;cursor:pointer;color:var(--ink);font:700 14px/1.2 "Zen Maru Gothic",sans-serif}
+#wrap button svg{display:block;width:100%;height:100%;animation:bob 4s ease-in-out infinite alternate}
+#wrap button[aria-pressed=true]{background:#ffe08a}
+#wrap button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:max-content;max-width:22cqw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes bob{from{transform:translateY(-3%) rotate(-4deg)}to{transform:translateY(3%) rotate(4deg)}}
+#count{font-size:26px}
+#side{display:grid;gap:16px;align-content:center}
+#card{background:var(--rice);color:var(--ink);border-radius:22px;padding:20px;display:grid;gap:8px}
+#card h3{font-size:24px}
+.by{font-weight:700;color:var(--deep)}
+.pr{border-radius:12px;background:#efe3cb;padding:8px 12px;font-size:15px}
+.pr b{display:block;font-size:13px}
+.aw{justify-self:start;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px;border-radius:12px;padding:1px 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+#card .btn{background:var(--red);color:var(--rice)}#card .sub{background:#efe3cb;color:var(--ink)}
+.rice{background:var(--rice);color:var(--ink)}
+#menu{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 32px}
+#menu a{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none;border-bottom:2px solid #e4d5b8}
+#menu a:hover strong{text-decoration:underline}
+#menu svg{width:56px;height:56px;background:var(--soil);border-radius:14px}
+#menu strong{display:block;font-size:18px;line-height:1.35}
+#menu small{font-size:14px;display:block}
+#days{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+#days li{background:var(--deep);border-radius:18px;padding:14px 16px}
+#days b{display:block;font-size:20px}
+#days .now{background:var(--gold);color:var(--ink)}
+#days .now::after{content:"いまここ";font-weight:700;font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px}
+ol,ul.plain{margin:0;padding-left:1.4em}li+li{margin-top:6px}#days li,#menu li,#aw li{margin-top:0}
+#tmpl{display:block;width:100%;margin:14px 0 10px;border:0;border-radius:14px;padding:12px 14px;background:#efe3cb;color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic",sans-serif;resize:none}
+.rice .btn{background:var(--red);color:var(--rice)}
+.soil{background:var(--soil)}
+#aw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px 24px}
+#aw li{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center}
+#aw svg{width:76px;height:76px}
+.soil>p{margin:-10px 0 22px;max-width:44em}
+@media(min-width:860px){#hero{grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;gap:16px 48px;padding-block:40px}#wrap{grid-row:1/3;grid-column:1}#hero header{align-self:end}#side{align-content:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main>
+<section id="hero" class="band">
+<header><h1><span>七草粥</span><span>ゲームジャム</span></h1><p>AIと作ったミニゲームやお遊びサイトが、お粥に浮かんでいます。草を選んで遊びに行こう。</p></header>
+<div id="wrap"><svg viewBox="0 0 600 600" aria-hidden="true">
+<circle cx="306" cy="316" r="284" fill="#7d100e"/>
+<circle cx="300" cy="300" r="284" fill="#241615"/>
+<path d="M60 420A268 268 0 0 0 540 420A284 284 0 0 1 60 420Z" fill="#120a0a"/>
+<g id="rim"></g>
+<circle cx="300" cy="300" r="247" fill="#d8382c"/>
+<path d="M300 53A247 247 0 0 0 53 300A247 247 0 0 1 300 72A247 247 0 0 1 547 300A247 247 0 0 0 300 53Z" fill="#9c1b15"/>
+<circle cx="300" cy="306" r="226" fill="#e8dcc3"/><circle cx="300" cy="300" r="226" fill="#fffaf0"/>
+<g id="grain" fill="#eee2ca"></g></svg></div>
+<div id="side"><div><p id="count"></p><p id="more"></p></div><article id="card" aria-live="polite"></article></div>
+</section>
+<section class="band rice"><h2>お品書き</h2><ul id="menu"></ul></section>
+<section class="band"><h2>日程</h2><ol id="days"></ol></section>
+<section class="band rice"><div class="two">
+<div><h2>参加のしかた</h2><ol><li>七草粥がテーマで、どこかに「7」が入ったゲームやサイトをAIと作る</li><li>URLを開けばすぐ遊べる場所に置く（スマホで動くとうれしい）</li><li>下の形で、1/7から1/11のあいだに投稿する</li></ol>
+<textarea id="tmpl" rows="5" readonly aria-label="投稿の形">作品名：
+URL：
+一言：
+AIに最初に送った一言：
+#七草粥ゲームジャム</textarea><button class="btn" id="copy">投稿の形をコピー</button></div>
+<div><h2>おねがい</h2><ul class="plain"><li>AIに全部任せてもOK。1人何作品でもOK</li><li>秘密鍵（nsec）を入力させる作品は出せません。遊ぶ人も、どこかで求められたら入力しないでください</li><li>APIキーをページに埋め込まない。見た人に使われてしまいます</li><li>既存のキャラクターや素材を無断で使わない</li><li>本物の野草摘みは慎重に。セリは猛毒のドクゼリと似ています。お粥には市販の七草セットが安心です</li></ul></div>
+</div></section>
+<section class="band soil"><h2>賞は草の数だけ、7つ</h2><p>1/12から1/14のあいだに、好きな作品の投稿へ「なずな！」のように草の名前で返信すると投票になります。1つの賞につき1人1票、自分の作品には投票できません。</p><ul id="aw"></ul></section>
+</main>
+<script src="works.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const G='#93d35c',D='#5fb04a',P='#a9bd8b',W='#f3ead2',Y='#ffd23e';
+const leaf=(x,y,r,l,w,c)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0C${w} ${-l*.3} ${w} ${-l*.8} 0 ${-l}C${-w} ${-l*.8} ${-w} ${-l*.3} 0 0Z" fill="${c}"/><path d="M0 0C${w} ${-l*.3} ${w} ${-l*.8} 0 ${-l}Z" fill="#123" opacity=".17"/></g>`;
+const stem=(d,c=D,w=4)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const ring=(n,f,a=0)=>Array.from({length:n},(_,i)=>f(a+i*360/n)).join('');
+const star=(x,y,l,c,m)=>ring(5,a=>leaf(x,y,a,l,l*.45,c))+dot(x,y,l*.28,m);
+const tri=(x,y,s)=>leaf(x,y,-70,s,s*.42,G)+leaf(x,y,70,s,s*.42,G)+leaf(x,y,0,s*1.15,s*.45,G);
+const tops=c=>leaf(50,46,-38,38,13,c)+leaf(50,46,38,38,13,c)+leaf(50,46,0,42,13,G);
+// 七草（歌の順）
+const H={
+せり:stem('M50 92V40M50 76Q34 70 27 56M50 70Q66 64 74 50')+tri(50,42,26)+tri(27,57,20)+tri(74,51,20),
+なずな:stem('M50 92V20M50 66L32 54M50 58L68 46M50 48L34 38M50 40L64 30',D,3)+[[30,53],[70,45],[32,37],[66,29]].map(([x,y])=>`<path d="M${x} ${y+6}l-8-11q4-5 8 0q4-5 8 0z" fill="${G}"/>`).join('')+[[50,14],[42,20],[58,20],[50,24]].map(([x,y])=>dot(x,y,5.5,W)+dot(x,y,1.8,Y)).join('')+leaf(50,92,-68,34,7,D)+leaf(50,92,68,34,7,D),
+ごぎょう:stem('M50 92V34M50 50L36 34M50 50L64 34','#a9bb8e')+leaf(50,84,-50,34,8,P)+leaf(50,84,50,34,8,P)+leaf(50,66,-58,28,7,P)+leaf(50,66,58,28,7,P)+[[36,30],[64,30],[50,24],[43,36],[57,36],[42,21],[58,21]].map(([x,y])=>dot(x,y,7.5,Y)+dot(x+2,y+2,3.5,'#e0a51c')).join(''),
+はこべら:stem('M50 92Q46 60 50 30M50 62L30 44M50 56L72 40',D,3)+leaf(50,80,-65,26,12,G)+leaf(50,80,65,26,12,G)+leaf(38,52,-100,22,11,G)+leaf(64,47,95,24,11,G)+star(50,26,15,W,Y)+star(28,38,12,W,Y)+star(74,34,12,W,Y),
+ほとけのざ:ring(9,a=>leaf(50,60,a,36,10,a%80?D:G),0)+ring(7,a=>leaf(50,60,a,20,7,G),20)+stem('M50 60L44 36M50 60L66 42',G,3)+[[44,32],[68,40]].map(([x,y])=>ring(7,a=>leaf(x,y,a,11,4,Y))+dot(x,y,3,'#e0a51c')).join(''),
+すずな:tops(D)+`<path d="M50 44C84 42 88 78 56 86L50 97L44 86C12 78 16 42 50 44Z" fill="${W}"/><path d="M62 45C86 48 84 78 56 86L50 97Q74 72 62 45Z" fill="#dcd6c4"/>`,
+すずしろ:tops(D)+`<path d="M36 46Q50 38 64 46Q66 76 50 98Q34 76 36 46Z" fill="${W}"/><path d="M58 43L64 46Q66 76 50 98Q60 72 58 43Z" fill="#dcd6c4"/><path d="M36 50Q50 43 64 50L64 46Q50 38 36 46Z" fill="#cfe5a6"/>`};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const names=Object.keys(H),pic=n=>`<svg viewBox="0 0 100 100" aria-hidden="true">${H[n]}</svg>`;
+// https のURLか、このサイト内のページ（./7byo/ など）だけを載せる
+const okUrl=u=>{try{const x=new URL(u,location.href);return x.protocol==='https:'||(/^http/.test(x.protocol)&&x.origin===location.origin)}catch{return false}};
+const W0=(window.WORKS||[]).filter(w=>w&&w.title&&w.url&&okUrl(w.url)),n=W0.length;
+const herb=i=>names[i%7],open='target="_blank" rel="noopener noreferrer"';
+// 数を漢数字に（99まで）
+const kan=k=>{const d='〇一二三四五六七八九',t=k/10|0;return k>99?String(k):t?(t>1?d[t]:'')+'十'+(k%10?d[k%10]:''):d[k]};
+// お椀：ふちの金の花は作品の数だけ増える
+$('grain').innerHTML=Array.from({length:34},(_,i)=>{const a=i*2.4+1,r=212*Math.sqrt((i+.5)/34);return`<ellipse cx="${300+Math.cos(a)*r}" cy="${300+Math.sin(a)*r}" rx="8" ry="3.5" transform="rotate(${i*53} ${300+Math.cos(a)*r} ${300+Math.sin(a)*r})"/>`}).join('');
+const fl=Math.min(n,42);
+$('rim').innerHTML=Array.from({length:fl},(_,i)=>{const a=-Math.PI/2+i*2*Math.PI/Math.max(7,fl);return`<g transform="translate(${300+Math.cos(a)*265.5} ${300+Math.sin(a)*265.5})">${ring(5,r=>`<circle r="4.6" cy="-5.6" transform="rotate(${r})" fill="#e5b548"/>`)}<circle r="2.6" fill="#8d1512"/></g>`}).join('');
+const size=n<2?30:n<8?16:60/Math.sqrt(n),R=n<8?27.5:36.5-size/2;
+W0.forEach((w,i)=>{const b=document.createElement('button'),a=i*2.39996-1.2,r=n<2?0:n<8?(i?R:0):R*Math.sqrt(i/(n-1)),t=n<8?-Math.PI/2+(i-1)*2*Math.PI/Math.max(1,n-1):a;
+b.style.cssText=`left:${50+Math.cos(t)*r}%;top:${50+Math.sin(t)*r-(n<8?2:0)}%;width:${size}%;height:${size}%`;
+b.innerHTML=pic(herb(i))+(n<8?`<span>${esc(w.title)}</span>`:'');b.firstChild.style.animationDelay=-i*1.3+'s';b.setAttribute('aria-label',w.title);b.title=w.title;b.onclick=()=>pick(i);$('wrap').append(b)});
+let cur=-1;
+function pick(i){cur=i;const w=W0[i];document.querySelectorAll('#wrap button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+$('card').innerHTML=`${names.includes(w.award)?`<span class="aw">${w.award}賞</span>`:''}<h3>${esc(w.title)}</h3><p class="by">${esc(w.by||'名無しの草')}</p>${w.say?`<p>${esc(w.say)}</p>`:''}${w.prompt?`<p class="pr"><b>AIに最初に送った一言</b>${esc(w.prompt)}</p>`:''}<div class="row"><a class="btn" href="${esc(w.url)}" ${open}>遊びに行く</a>${n>1?'<button class="btn sub" id="rnd">おまかせで選ぶ</button>':''}</div>`;
+if(n>1)$('rnd').onclick=()=>{let j;do j=Math.random()*n|0;while(j===cur);pick(j);$('rnd').focus()}}
+$('count').textContent=n?`ただいま${kan(n)}草粥`:'まだ白粥です';
+$('more').textContent=n<7?`あと${7-n}作品で七草粥が完成します。ふちの金の花も、作品の数だけ咲きます。`:`${n}作品が集まりました。ふちの金の花も、作品の数だけ咲いています。`;
+if(n)pick(n-1);else $('card').innerHTML='<h3>最初の草、募集中</h3><p>作品が届くと、ここに紹介が出ます。</p>';
+$('menu').innerHTML=W0.map((w,i)=>`<li><a href="${esc(w.url)}" ${open}>${pic(herb(i))}<span><strong>${esc(w.title)}</strong><small>${esc(w.by||'名無しの草')}${names.includes(w.award)?`・${w.award}賞`:''}</small></span></a></li>`).join('')||'<li>まだ作品がありません。</li>';
+// 日程：日本時間で「いまここ」を出す
+const D0=[['1/6まで','つくる','2026-12-31','2027-01-06'],['1/7〜1/11','投稿する','2027-01-07','2027-01-11'],['1/12〜1/14','遊んで投票','2027-01-12','2027-01-14'],['1/15','結果発表','2027-01-15','2027-01-15']];
+const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+$('days').innerHTML=D0.map(([d,t,a,b])=>`<li class="${day>=a&&day<=b?'now':''}">${d}<b>${t}</b></li>`).join('');
+const A={せり:'つい競ってしまう、熱中した',なずな:'見た目がかわいい',ごぎょう:'作り込みがすごい',はこべら:'人にすすめたくなる',ほとけのざ:'ぼーっと眺めていられる',すずな:'音や演出が気持ちいい',すずしろ:'発想がおかしい（ほめ言葉）'};
+$('aw').innerHTML=names.map(k=>`<li>${pic(k)}<div><h3>${k}賞</h3>${A[k]}</div></li>`).join('');
+$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('tmpl').value);b.textContent='コピーしました'}catch{$('tmpl').select();b.textContent='選択しました。長押しでコピーできます'}};
+}</script></body></html>
