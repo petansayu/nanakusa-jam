@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>七草粥ゲームジャム会場</title>
-<meta name="claude:search" content="七草粥ゲームジャム2027の会場ページ。真上から見た大きなお椀に、参加作品が草として浮かび、選ぶと紹介が出て遊びに行ける。作品一覧、日程、参加方法、7つの賞も載っている。朱色の漆と黒いお椀の絵柄。ゲームジャムの作品展示ページ、ギャラリー。">
+<meta name="claude:search" content="七草粥ゲームジャム2027の会場ページ。真上から見た大きなお椀に、参加作品が草として浮かび、選ぶと紹介が出て遊びに行ける。作品一覧、日程、投稿の文をつくる参加フォーム、7つの賞も載っている。朱色の漆と黒いお椀の絵柄。ゲームジャムの作品展示ページ、ギャラリー。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--red:#b8231d;--deep:#8d1512;--soil:#442c20;--rice:#fffaf0;--ink:#2a1510;--gold:#ffd35c}
@@ -49,7 +49,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 #days .now::after{content:"いまここ";font-weight:700;font-size:14px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:32px 56px}
 ol,ul.plain{margin:0;padding-left:1.4em}li+li{margin-top:6px}#days li,#menu li,#aw li{margin-top:0}
-#tmpl{display:block;width:100%;margin:14px 0 10px;border:0;border-radius:14px;padding:12px 14px;background:#efe3cb;color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic",sans-serif;resize:none}
+#form{margin-top:20px;background:#efe3cb;border-radius:22px;padding:18px;display:grid;gap:4px}
+#form[hidden]{display:none}#form h3{margin-bottom:4px}
+#form label{font-weight:700;font-size:15px;margin-top:8px}
+#form input,#form textarea{width:100%;min-height:48px;border:2px solid #cdb98f;border-radius:12px;padding:9px 12px;background:#fffdf8;color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",sans-serif;resize:vertical}
+#form input:focus-visible,#form textarea:focus-visible{outline-color:var(--red)}
+#form [aria-invalid=true]{border-color:var(--red)}
+#form #tmpl{border-style:dashed;background:none;resize:none;field-sizing:content}
+#msg{min-height:1.65em;font-weight:700;color:var(--deep)}
+.note{font-size:14px;margin-top:8px}#form .btn[hidden]{display:none}#form .btn:disabled{opacity:.5;cursor:default}
 .rice .btn{background:var(--red);color:var(--rice)}
 .soil{background:var(--soil)}
 #aw{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px 24px}
@@ -71,17 +79,22 @@ ol,ul.plain{margin:0;padding-left:1.4em}li+li{margin-top:6px}#days li,#menu li,#
 <path d="M300 53A247 247 0 0 0 53 300A247 247 0 0 1 300 72A247 247 0 0 1 547 300A247 247 0 0 0 300 53Z" fill="#9c1b15"/>
 <circle cx="300" cy="306" r="226" fill="#e8dcc3"/><circle cx="300" cy="300" r="226" fill="#fffaf0"/>
 <g id="grain" fill="#eee2ca"></g></svg></div>
-<div id="side"><div><p id="count"></p><p id="more"></p></div><article id="card" aria-live="polite"></article></div>
+<div id="side"><div><p id="count"></p><p id="more"></p><a class="btn sub" id="go" href="#form" style="margin-top:12px">作品を出す</a></div><article id="card" aria-live="polite"></article></div>
 </section>
 <section class="band rice"><h2>お品書き</h2><ul id="menu"></ul></section>
 <section class="band"><h2>日程</h2><ol id="days"></ol></section>
 <section class="band rice"><div class="two">
-<div><h2>参加のしかた</h2><ol><li>七草粥がテーマで、どこかに「7」が入ったゲームやサイトをAIと作る</li><li>URLを開けばすぐ遊べる場所に置く（スマホで動くとうれしい）</li><li>下の形で、1/7から1/11のあいだに投稿する</li></ol>
-<textarea id="tmpl" rows="5" readonly aria-label="投稿の形">作品名：
-URL：
-一言：
-AIに最初に送った一言：
-#七草粥ゲームジャム</textarea><button class="btn" id="copy">投稿の形をコピー</button></div>
+<div><h2>参加のしかた</h2><ol><li>七草粥がテーマで、どこかに「7」が入ったゲームやサイトをAIと作る</li><li>URLを開けばすぐ遊べる場所に置く（スマホで動くとうれしい）</li><li>下のフォームで文を作って、1/7から1/11のあいだに投稿する（早めに出しても大丈夫）</li></ol>
+<p id="closed" hidden>作品の受付は終わりました。たくさんの草をありがとうございました。</p>
+<form id="form" novalidate><h3>投稿の文をつくる</h3>
+<label for="f-title">作品名（必須）</label><input id="f-title" maxlength="60" autocomplete="off" placeholder="例：お粥を見守るサイト">
+<label for="f-url">URL（必須）</label><input id="f-url" type="url" inputmode="url" autocomplete="off" placeholder="https://">
+<label for="f-say">一言</label><input id="f-say" maxlength="120" autocomplete="off" placeholder="例：7分間、ただ煮えるのを眺めます">
+<label for="f-prompt">AIに最初に送った一言</label><textarea id="f-prompt" rows="2" maxlength="300" placeholder="例：お粥が煮えるのを眺めるサイトを作って"></textarea>
+<label for="tmpl">できた文</label><textarea id="tmpl" rows="6" readonly></textarea>
+<p id="msg" role="status"></p>
+<div class="row"><button class="btn" id="share" type="button" hidden>アプリに送る</button><button class="btn" id="copy" type="button">コピー</button><button class="btn" id="post" type="button" hidden>この場で投稿</button></div>
+<p class="note">「アプリに送る」か「コピー」のあと、いつものNostrアプリから投稿してください。投稿した作品は、主催者が確かめてからお椀に浮かべます。</p></form></div>
 <div><h2>おねがい</h2><ul class="plain"><li>AIに全部任せてもOK。1人何作品でもOK</li><li>秘密鍵（nsec）を入力させる作品は出せません。遊ぶ人も、どこかで求められたら入力しないでください</li><li>APIキーをページに埋め込まない。見た人に使われてしまいます</li><li>既存のキャラクターや素材を無断で使わない</li><li>本物の野草摘みは慎重に。セリは猛毒のドクゼリと似ています。お粥には市販の七草セットが安心です</li></ul></div>
 </div></section>
 <section class="band soil"><h2>賞は草の数だけ、7つ</h2><p>1/12から1/14のあいだに、好きな作品の投稿へ「なずな！」のように草の名前で返信すると投票になります。1つの賞につき1人1票、自分の作品には投票できません。</p><ul id="aw"></ul></section>
@@ -137,5 +150,33 @@ const day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',
 $('days').innerHTML=D0.map(([d,t,a,b])=>`<li class="${day>=a&&day<=b?'now':''}">${d}<b>${t}</b></li>`).join('');
 const A={せり:'つい競ってしまう、熱中した',なずな:'見た目がかわいい',ごぎょう:'作り込みがすごい',はこべら:'人にすすめたくなる',ほとけのざ:'ぼーっと眺めていられる',すずな:'音や演出が気持ちいい',すずしろ:'発想がおかしい（ほめ言葉）'};
 $('aw').innerHTML=names.map(k=>`<li>${pic(k)}<div><h3>${k}賞</h3>${A[k]}</div></li>`).join('');
-$('copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('tmpl').value);b.textContent='コピーしました'}catch{$('tmpl').select();b.textContent='選択しました。長押しでコピーできます'}};
+// ---- 投稿の文をつくるフォーム。秘密鍵は受け取らない。入力はこの端末の中だけに残す ----
+const TAG='七草粥ゲームジャム',RELAYS=['wss://yabu.me','wss://relay-jp.nostr.wirednet.jp','wss://r.kojira.io','wss://nos.lol'];
+const ids=['f-title','f-url','f-say','f-prompt'],one=i=>$(i).value.replace(/\s+/g,' ').trim();
+const make=()=>[`作品名：${one('f-title')}`,`URL：${one('f-url')}`,one('f-say')&&`一言：${one('f-say')}`,one('f-prompt')&&`AIに最初に送った一言：${one('f-prompt')}`,`#${TAG}`].filter(Boolean).join('\n');
+const secret=()=>ids.find(i=>/(nsec|ncryptsec)1[a-z0-9]{10,}/i.test($(i).value.replace(/\s/g,'')));
+// 直すところがあれば [欄, 説明]
+const problem=()=>{const k=secret();if(k)return[k,'秘密鍵（nsec）が入っています。消してください。'];
+if(!one('f-title'))return['f-title','作品名を入れてください。'];const u=one('f-url');if(!u)return['f-url','URLを入れてください。'];
+try{const x=new URL(u);if(x.protocol!=='https:'||/\s/.test(u)||!x.hostname.includes('.'))throw 0}catch{return['f-url','URLは https:// で始まる、ほかの人も開けるものにしてください。']}return null};
+const tell=t=>{$('msg').textContent=t};
+const draw=()=>{ids.forEach(i=>$(i).removeAttribute('aria-invalid'));const k=secret();$('tmpl').value=k?'':make();tell(k?problem()[1]:'');if(k)$(k).setAttribute('aria-invalid','true');
+try{k?localStorage.removeItem('nanakusaDraft'):localStorage.setItem('nanakusaDraft',JSON.stringify(ids.map(i=>$(i).value)))}catch{}};
+const ready=()=>{const p=problem();if(!p)return true;tell(p[1]);$(p[0]).setAttribute('aria-invalid','true');$(p[0]).focus();return false};
+try{(JSON.parse(localStorage.getItem('nanakusaDraft'))||[]).forEach((v,i)=>{if(ids[i]&&typeof v==='string')$(ids[i]).value=v})}catch{}
+$('form').addEventListener('input',e=>{if(ids.includes(e.target.id)){$('post').disabled=false;draw()}});$('form').onsubmit=e=>e.preventDefault();draw();
+$('copy').onclick=async()=>{if(!ready())return;try{await navigator.clipboard.writeText(make());tell('コピーしました。Nostrアプリに貼り付けて投稿してください。')}catch{$('tmpl').select();tell('文を選択しました。長押しでコピーできます。')}};
+$('share').hidden=!navigator.share;
+$('share').onclick=async()=>{if(!ready())return;try{await navigator.share({text:make()});tell('送った先のアプリで、投稿まで済ませてください。')}catch(e){if(e.name!=='AbortError')tell('送れませんでした。「コピー」を使ってください。')}};
+// NIP-07 の拡張機能があるときだけ「この場で投稿」を出す。署名は拡張機能の中で行う
+const seek=()=>{if(window.nostr?.signEvent)$('post').hidden=false};seek();[500,1500,4000].forEach(t=>setTimeout(seek,t));
+const send=(url,ev)=>new Promise(done=>{let w;const end=ok=>{clearTimeout(t);try{w?.close()}catch{}done(ok)},t=setTimeout(()=>end(false),8000);
+try{w=new WebSocket(url);w.onopen=()=>w.send(JSON.stringify(['EVENT',ev]));w.onerror=()=>end(false);w.onclose=()=>end(false);w.onmessage=m=>{try{const d=JSON.parse(m.data);if(d[0]==='OK'&&d[1]===ev.id)end(d[2]===true)}catch{}}}catch{end(false)}});
+let signed=null;
+$('post').onclick=async()=>{if(!ready())return;const b=$('post'),content=make();b.disabled=true;
+try{if(signed?.content!==content){tell('拡張機能で、投稿を許可してください。');const e=await window.nostr.signEvent({kind:1,created_at:Math.floor(Date.now()/1000),content,tags:[['t',TAG],['r',one('f-url')]]});if(!e?.id||!e.sig||e.content!==content)throw 0;signed=e}
+tell('送っています…');const n=(await Promise.all(RELAYS.map(u=>send(u,signed)))).filter(Boolean).length;
+if(n){tell(`投稿しました！（${n}か所のリレーに届きました）お椀に浮かぶまで、少しお待ちください。`);try{localStorage.removeItem('nanakusaDraft')}catch{}return}
+tell('どのリレーにも届きませんでした。もう一度押すか、「コピー」を使ってください。')}catch{tell('投稿を取りやめました。')}b.disabled=false};
+if(day>'2027-01-11'){$('form').hidden=true;$('closed').hidden=false;$('go').remove()}
 }</script></body></html>
