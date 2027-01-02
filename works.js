@@ -25,7 +25,7 @@ window.WORKS = [
     "by": "ひゅうが霄",
     "npub": "npub1xgcsn9lkkdake4stk9dz36dpfwkam7lssad8mcjvdyfr5rq7vnxqq2sgy4",
     "note": "note1hwtujde03yxavpraavct75jr0fd45zsa05rzft4ygc8ala4vmfpsvr3vgm",
-    "url": "https://muse.ai/s/qi-cao-qi-yin-zhou-xcxz76xnxaxlwwxpy/sNEq0DmlqATd9jttV_SN9IunR0EFQfGRf2nH1hNcfTc"
+    "url": "https://showhyuga.pages.dev/game/nanaon.html"
   },
   {
     "title": "七草粥ガチャ",
