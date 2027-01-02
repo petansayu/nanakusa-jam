@@ -99,7 +99,10 @@ ol,ul.plain{margin:0;padding-left:1.4em}li+li{margin-top:6px}#days li,#menu li,#
 </div></section>
 <section class="band soil"><h2>賞は草の数だけ、7つ</h2><p>1/12から1/14のあいだに、好きな作品の投稿へ「なずな！」のように草の名前で返信すると投票になります。1つの賞につき1人1票、自分の作品には投票できません。</p><ul id="aw"></ul></section>
 </main>
-<script src="works.js"></script>
+<script>
+// 作品の一覧は、開くたびに最新のものを読む（ブラウザに残った前の一覧を使わない）
+document.write('<script src="works.js?'+Date.now()+'"><\/script>');
+</script>
 <script>{
 const $=i=>document.getElementById(i);
 const G='#93d35c',D='#5fb04a',P='#a9bd8b',W='#f3ead2',Y='#ffd23e';
