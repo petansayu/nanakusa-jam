@@ -25,7 +25,8 @@ window.WORKS = [
     "by": "ひゅうが霄",
     "npub": "npub1xgcsn9lkkdake4stk9dz36dpfwkam7lssad8mcjvdyfr5rq7vnxqq2sgy4",
     "note": "note1hwtujde03yxavpraavct75jr0fd45zsa05rzft4ygc8ala4vmfpsvr3vgm",
-    "url": "https://showhyuga.pages.dev/game/nanaon.html"
+    "url": "https://showhyuga.pages.dev/game/nanaon.html",
+    "say": "鍋をタップして七草カードを7枚引くと、曲になるよ。"
   },
   {
     "title": "七草粥ガチャ",
