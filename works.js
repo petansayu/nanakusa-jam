@@ -24,9 +24,10 @@ window.WORKS = [
     "title": "七草七音粥",
     "by": "ひゅうが霄",
     "npub": "npub1xgcsn9lkkdake4stk9dz36dpfwkam7lssad8mcjvdyfr5rq7vnxqq2sgy4",
-    "note": "note1hwtujde03yxavpraavct75jr0fd45zsa05rzft4ygc8ala4vmfpsvr3vgm",
+    "note": "note13uz0s04wx7880x8rwahcp98vnec4fdlmxlqqz67u0gj440hukgqqf24h3k",
     "url": "https://showhyuga.pages.dev/game/nanaon.html",
-    "say": "鍋をタップして七草カードを7枚引くと、曲になるよ。"
+    "say": "鍋をタップして七草カードを7枚引くと、曲になるよ♪七福神の今日の運勢付き",
+    "prompt": "七草をテーマにしたミニゲームを作りたいよ。七草カードを引くと音符になってて音楽になるとか、七草と七福神を組み合わせるとか"
   },
   {
     "title": "七草粥ガチャ",
@@ -36,5 +37,14 @@ window.WORKS = [
     "url": "https://petansayu.github.io/nanakusa-gacha/",
     "say": "通りすがりの7人で、一杯の七草粥を。ガチャで引いた具材が「なぜ七草粥にふさわしいか」をひと言プレゼンして、鍋に投入してください。カニが出ても、コーラが出ても。",
     "prompt": "7人で1回ずつガチャで具材を引いて七草粥を作る遊びを作りたいです。案を考えてください。"
+  },
+  {
+    "title": "七草どっち",
+    "by": "ひゅうが霄",
+    "npub": "npub1xgcsn9lkkdake4stk9dz36dpfwkam7lssad8mcjvdyfr5rq7vnxqq2sgy4",
+    "note": "note1j84rqv7lsej06qw70sy695pk3ez2fr32gxhh54dtzrrzs0dz47jqgwkhff",
+    "url": "https://showhyuga.pages.dev/game/docchi.html",
+    "say": "宇宙料理人ナナンが七草を選別するタイムはわずか0.05秒にすぎない。君も選別にチャレンジだ！",
+    "prompt": "2枚のカードが出て七草の方を選ぶ単純なもの。何秒で選べるかというだけ。七草と対になる言葉でクスッと笑ってもらえればいいな、って感じ。 あと「宇宙刑事ギャバン」の決め台詞をもじったゲーム説明にする。こんな感じ↓ 宇宙料理人ナナンが七草を選別するタイムはわずか0.05秒にすぎない では選別のプロセスをもう一度見てみよう。"
   }
 ];
